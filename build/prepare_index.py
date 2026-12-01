@@ -14,9 +14,9 @@ CONFIG_PATH = ROOT / "build" / "sleeves.toml"
 INDEX_PATH = ROOT / "index.md"
 
 HEADER = (
-    "| Signal | Description | Window | Sharpe (held) | In market "
+    "| Signal | Window | Sharpe (held) | In market "
     "| Max DD | Cost b/e |\n"
-    "|:--|:--|--:|--:|--:|--:|--:|"
+    "|:--|--:|--:|--:|--:|--:|"
 )
 
 
@@ -36,7 +36,6 @@ def render_row(sleeve: dict, metrics: dict, config: dict) -> str:
     drawdown = f"{abs(metrics['max_drawdown_pct']):.{fmt['drawdown_decimals']}f}"
     cells = [
         f"[{sleeve['name']}](#{sleeve['anchor']})",
-        sleeve["description"],
         window,
         f"{metrics['held_sharpe']:.{fmt['sharpe_decimals']}f}",
         f"{metrics['pct_time_in_market']:.{fmt['pct_time_decimals']}f}%",

@@ -18,28 +18,24 @@ breakeven_decimals = 0
 
 [[sleeve]]
 key = "vx_combined_regime"
-name = "VX Futures"
+name = "VX Futures RV"
 anchor = "fig1"
-description = "Basis/Term Structure Relative Value"
 sheet = "vx_basis.png"
 
 [[sleeve]]
 key = "crack_regime"
-name = "WTI Crack Spread"
+name = "WTI Crack Spread RV"
 anchor = "fig2"
-description = "Energy RV"
 sheet = "wti_crack.png"
 
 [[sleeve]]
 key = "rates_rv_regime_5y"
-name = "US/EU Rates"
+name = "US/EU Rates RV"
 anchor = "fig3"
-description = "Duration-neutral RV"
-sheet = "us5y_bobl_basis.png"
+sheet = "rates_rv.png"
 
 [[sleeve]]
 key = "core_trend_regime"
 name = "Macro Trend"
 anchor = "fig4"
-description = "Diversified macro factor basket"
 sheet = "trend_core.png"

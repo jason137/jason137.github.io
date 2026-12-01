@@ -51,8 +51,9 @@ nav:
 
 ![](sheets/vx_basis.png){alt="VIX futures tear sheet"}
 
-- Construction: long volatility, flattener and carry positions in VIX futures. Inputs: spot and futures prices, dealer positioning, implied vs realized correlation.
-- Aug 2024: Yen carry unwind. Sharpe excluding that week, 1.77.
+- Construction: long volatility, flattener, carry.
+- Inputs: spot/futures prices, implied/realized correlation, dealer positioning.
+- Note: Aug 2024 = Yen carry unwind. Sharpe excluding that week, 1.77.
 
 ## 2. WTI Crack Spread {#fig2}
 
@@ -60,7 +61,7 @@ nav:
 
 ## 3. US/EU Rates {#fig3}
 
-![](sheets/us5y_bobl_basis.png){alt="US 5-year vs Bobl basis tear sheet"}
+![](sheets/rates_rv.png){alt="US/EU rates RV tear sheet"}
 
 ## 4. Macro Trend {#fig4}
 

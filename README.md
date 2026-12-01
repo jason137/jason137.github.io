@@ -6,4 +6,4 @@ Sheet wording and which figures show on each PNG live in `build/sheets.md`; the 
 `index.html` is generated; don't edit it by hand. Layout and CSS live in `build/template.html`.
 
 The Signal One-Pagers table and `sheets/*.png` are generated from the live repo (`results/sleeve_metrics.toml`, `plots/public/`: masked sheets, no IP) at build time.
-Hand-written table fields (names, descriptions, row order) live in `build/sleeves.toml`.
+Hand-written table fields (names, row order) live in `build/sleeves.toml`.
