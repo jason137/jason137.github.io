@@ -20,6 +20,7 @@ nav:
 | Alpha to BTOP50 | 20.7% annualized (t 9.2) |
 | Beta to BTOP50 | 0.51 (R² 0.19) |
 | Max Drawdown (10% vol) | 8.1% of equity |
+| Asset Classes | Equities, rates/STIRs, energy, FX, metals, agriculture |
 
 *Full memo available on request: [jason.dolatshahi@gmail.com](mailto:jason.dolatshahi@gmail.com).*
 
@@ -43,9 +44,12 @@ nav:
 
 <!-- sleeve-table -->
 
-## 1. VIX Spot/Futures Basis {#fig1}
+## 1. VIX Futures {#fig1}
 
-![](sheets/vx_basis.png){alt="VIX spot/futures basis tear sheet"}
+![](sheets/vx_basis.png){alt="VIX futures tear sheet"}
+
+- Construction: long volatility, flattener and carry positions in VIX futures. Inputs: spot and futures prices, dealer positioning, implied vs realized correlation.
+- Aug 2024: Yen carry unwind. Sharpe net of this week, 1.77.
 
 ## 2. WTI Crack Spread {#fig2}
 

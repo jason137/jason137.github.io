@@ -8,6 +8,7 @@ Numbers are always computed; you pick which ones show and how they are labelled.
 - Label placeholders: `{year}` (last year), `{since}` (first year), `{ctx}` (the correlation factors' names).
 - Figure keys: `ytd` · `held_sharpe` · `max_dd` · `calmar` · `vol` · `peak_gross` · `sharpe_vol_calmar` · `days_in_market` ·
   `episodes` · `trades` · `gross` · `correlation` · `breakeven` · `note` (text-only row).
+- Optional per sheet: `level_label` replaces panel (a)'s y-axis label.
 - Fixed in code, not here: no gate shading or timing, no lots, no thresholds, no $ cost (the masking).
 
 ## defaults
@@ -30,7 +31,7 @@ rows:
 ## vx_combined_regime
 
 ```yaml
-title: VIX Spot/Futures Basis
+title: VIX Futures
 level: VIX futures term structure, M1 − M2
 rows:
   - sharpe_vol_calmar: "Sharpe, all days · realized vol · Calmar"
@@ -58,7 +59,8 @@ level: US 5y − German 5y yield, bp
 
 ```yaml
 title: Macro Trend
-level: Diversified macro basket, equal weight
+level: Diversified macro basket
+level_label: index, start 100
 rows:
   - sharpe_vol_calmar: "Sharpe, all days · realized vol · Calmar"
   - days_in_market: "Days in market, since {since}"
