@@ -12,17 +12,20 @@ nav:
 
 ## Systematic Macro Portfolio Backtest
 
-| Metric | Figure |
+| | |
 |---|---|
 | Window | May 2018 – Nov 2026, walk-forward, net of costs and 3M T-Bills |
-| Sharpe · Sortino · Calmar | 2.21 · 3.40 · 2.71 |
+| Sharpe · Calmar · Sortino | 2.21 · 2.71 · 3.40 |
 | Sharpe 95% CI | [1.71, 2.78] |
 | Alpha to BTOP50 | 20.7% annualized (t 9.2) |
 | Beta to BTOP50 | 0.51 (R² 0.19) |
 | Max Drawdown (10% vol) | 8.1% of equity |
 | Asset Classes | Equities, rates/STIRs, energy, FX, metals, agriculture |
+| Styles | Relative value, carry, trend |
 
-*Full memo available on request: [jason.dolatshahi@gmail.com](mailto:jason.dolatshahi@gmail.com).*
+::: {.tablenote}
+*Subset of signals trading live/systematic. Full memo available on request: [jason.dolatshahi@gmail.com](mailto:jason.dolatshahi@gmail.com).*
+:::
 
 * * *
 
@@ -44,21 +47,22 @@ nav:
 
 <!-- sleeve-table -->
 
-## 1. VIX Futures {#fig1}
+## 1. VX Futures {#fig1}
 
 ![](sheets/vx_basis.png){alt="VIX futures tear sheet"}
 
 - Construction: long volatility, flattener and carry positions in VIX futures. Inputs: spot and futures prices, dealer positioning, implied vs realized correlation.
-- Aug 2024: Yen carry unwind. Sharpe net of this week, 1.77.
+- Aug 2024: Yen carry unwind. Sharpe excluding that week, 1.77.
 
 ## 2. WTI Crack Spread {#fig2}
 
 ![](sheets/wti_crack.png){alt="WTI 3:2:1 crack spread tear sheet"}
 
-## 3. US/EU Rates Relative Value {#fig3}
+## 3. US/EU Rates {#fig3}
 
 ![](sheets/us5y_bobl_basis.png){alt="US 5-year vs Bobl basis tear sheet"}
 
 ## 4. Macro Trend {#fig4}
 
 ![](sheets/trend_core.png){alt="Trend core tear sheet"}
+

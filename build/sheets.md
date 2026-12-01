@@ -31,7 +31,7 @@ rows:
 ## vx_combined_regime
 
 ```yaml
-title: VIX Futures
+title: VX Futures RV
 level: VIX futures term structure, M1 − M2
 rows:
   - sharpe_vol_calmar: "Sharpe, all days · realized vol · Calmar"
@@ -44,14 +44,14 @@ rows:
 ## crack_regime
 
 ```yaml
-title: WTI Crack Spread
+title: WTI Crack Spread RV
 level: 3:2:1 crack spread
 ```
 
 ## rates_rv_regime_5y
 
 ```yaml
-title: US/EU Rates Relative Value
+title: US/EU Rates RV
 level: US 5y − German 5y yield, bp
 ```
 
@@ -59,7 +59,7 @@ level: US 5y − German 5y yield, bp
 
 ```yaml
 title: Macro Trend
-level: Diversified macro basket
+level: Diversified Macro ETF Basket
 level_label: index, start 100
 rows:
   - sharpe_vol_calmar: "Sharpe, all days · realized vol · Calmar"

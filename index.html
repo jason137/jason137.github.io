@@ -38,6 +38,7 @@
     td .note { display: inline-block; margin-top: 2px; }
     div.note p { margin: 0 0 12px; }
     h2 + .note { margin-top: -4px; }
+    div.tablenote p { font-size: 14px; max-width: none; }
 
     figure { margin: 16px 0 8px; }
     figure a { display: inline-block; border: 1px solid #999; padding: 6px; background: #fff; }
@@ -63,20 +64,14 @@
 <!-- check subtitle comps on LNKD -->
 <h2 id="systematic-macro-portfolio-backtest">Systematic Macro Portfolio Backtest</h2>
 <table>
-<thead>
-<tr>
-<th>Metric</th>
-<th>Figure</th>
-</tr>
-</thead>
 <tbody>
 <tr>
 <td>Window</td>
 <td>May 2018 – Nov 2026, walk-forward, net of costs and 3M T-Bills</td>
 </tr>
 <tr>
-<td>Sharpe · Sortino · Calmar</td>
-<td>2.21 · 3.40 · 2.71</td>
+<td>Sharpe · Calmar · Sortino</td>
+<td>2.21 · 2.71 · 3.40</td>
 </tr>
 <tr>
 <td>Sharpe 95% CI</td>
@@ -98,9 +93,15 @@
 <td>Asset Classes</td>
 <td>Equities, rates/STIRs, energy, FX, metals, agriculture</td>
 </tr>
+<tr>
+<td>Styles</td>
+<td>Relative value, carry, trend</td>
+</tr>
 </tbody>
 </table>
-<p><em>Full memo available on request: <a href="mailto:jason.dolatshahi@gmail.com">jason.dolatshahi@gmail.com</a>.</em></p>
+<div class="tablenote">
+<p><em>Subset of signals trading live/systematic. Full memo available on request: <a href="mailto:jason.dolatshahi@gmail.com">jason.dolatshahi@gmail.com</a>.</em></p>
+</div>
 <hr />
 <h2 id="signal-sheets">Signal Sheets</h2>
 <table>
@@ -117,7 +118,7 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><a href="#fig1">VIX Futures</a></td>
+<td style="text-align: left;"><a href="#fig1">VX Futures</a></td>
 <td style="text-align: left;">Basis/Term Structure Relative Value</td>
 <td style="text-align: right;">2023–26</td>
 <td style="text-align: right;">2.01</td>
@@ -154,19 +155,19 @@
 </tr>
 </tbody>
 </table>
-<h2 id="fig1">1. VIX Futures</h2>
+<h2 id="fig1">1. VX Futures</h2>
 <figure>
 <a href="sheets/vx_basis.png" rel="noopener" target="_blank"><img src="sheets/vx_basis.png" alt="VIX futures tear sheet" loading="lazy" /></a>
 </figure>
 <ul>
 <li>Construction: long volatility, flattener and carry positions in VIX futures. Inputs: spot and futures prices, dealer positioning, implied vs realized correlation.</li>
-<li>Aug 2024: Yen carry unwind. Sharpe net of this week, 1.77.</li>
+<li>Aug 2024: Yen carry unwind. Sharpe excluding that week, 1.77.</li>
 </ul>
 <h2 id="fig2">2. WTI Crack Spread</h2>
 <figure>
 <a href="sheets/wti_crack.png" rel="noopener" target="_blank"><img src="sheets/wti_crack.png" alt="WTI 3:2:1 crack spread tear sheet" loading="lazy" /></a>
 </figure>
-<h2 id="fig3">3. US/EU Rates Relative Value</h2>
+<h2 id="fig3">3. US/EU Rates</h2>
 <figure>
 <a href="sheets/us5y_bobl_basis.png" rel="noopener" target="_blank"><img src="sheets/us5y_bobl_basis.png" alt="US 5-year vs Bobl basis tear sheet" loading="lazy" /></a>
 </figure>

@@ -18,7 +18,7 @@ breakeven_decimals = 0
 
 [[sleeve]]
 key = "vx_combined_regime"
-name = "VIX Futures"
+name = "VX Futures"
 anchor = "fig1"
 description = "Basis/Term Structure Relative Value"
 sheet = "vx_basis.png"
