@@ -47,7 +47,7 @@ nav:
 
 <!-- sleeve-table -->
 
-## 1. VX Futures {#fig1}
+## 1. VX Futures RV {#fig1}
 
 ![](sheets/vx_basis.png){alt="VIX futures tear sheet"}
 
@@ -55,11 +55,11 @@ nav:
 - Inputs: spot/futures prices, implied/realized correlation, dealer positioning.
 - Note: Aug 2024 = Yen carry unwind. Sharpe excluding that week, 1.77.
 
-## 2. WTI Crack Spread {#fig2}
+## 2. WTI Crack Spread RV {#fig2}
 
 ![](sheets/wti_crack.png){alt="WTI 3:2:1 crack spread tear sheet"}
 
-## 3. US/EU Rates {#fig3}
+## 3. US/EU Rates RV {#fig3}
 
 ![](sheets/rates_rv.png){alt="US/EU rates RV tear sheet"}
 
