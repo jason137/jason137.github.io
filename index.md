@@ -21,7 +21,7 @@ nav:
 | Beta to BTOP50 | 0.51 (R² 0.19) |
 | Max Drawdown (10% vol) | 8.1% of equity |
 
-*Full memo available on request: [email](mailto:jason.dolatshahi@gmail.com).*
+*Full memo available on request: [jason.dolatshahi@gmail.com](mailto:jason.dolatshahi@gmail.com).*
 
 * * *
 
