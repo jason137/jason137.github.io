@@ -10,6 +10,21 @@ nav:
 
 <!-- check subtitle comps on LNKD -->
 
+## Systematic Macro Portfolio Backtest
+
+| Metric | Figure |
+|---|---|
+| Window | May 2018 – Nov 2026, walk-forward, net of costs and 3M T-Bills |
+| Sharpe · Sortino · Calmar | 2.21 · 3.40 · 2.71 |
+| Sharpe 95% CI | [1.71, 2.78] |
+| Alpha to BTOP50 | 20.7% annualized (t 9.2) |
+| Beta to BTOP50 | 0.51 (R² 0.19) |
+| Max Drawdown (10% vol) | 8.1% of equity |
+
+*Full memo available on request: [email](mailto:jason.dolatshahi@gmail.com).*
+
+* * *
+
 <!-- masked:begin -->
 ## Systematic Macro Portfolio
 
