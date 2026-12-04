@@ -1,0 +1,34 @@
+# Single source of truth for every parameter in the toy.
+
+[data]
+url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
+long = "DGS10"           # 10-year Treasury yield, percent (daily)
+short = "DGS2"           # 2-year Treasury yield, percent (daily)
+null_marker = "."
+timeout_s = 30
+
+[units]
+bp_per_point = 100.0     # yield changes are quoted in basis points
+
+[sample]
+every = "1mo"            # sampling period: the last published value in each period is used
+period_name = "month"    # how one period is named in figures and printed results
+score_start = "1995-01-01"   # settings are chosen on data before this date; results are reported from it
+burn_in_periods = 24         # start-up periods left out when choosing settings
+
+[filter]                 # Kalman filter candidates; the one with the highest likelihood before score_start is used
+drift_ratios = [1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2, 1e-1, 3e-1]   # per-period drift variance of the coefficient, as a share of noise variance / regressor variance
+alpha_drift_ratio = 1e-6     # same for the constant, as a share of noise variance
+p0_ratio = 100.0             # starting uncertainty, in the same units (large = start knowing nothing)
+
+[rls]                    # recursive least squares candidates, spans in periods
+spans = [12, 24, 36, 60]
+
+[rolling_ols]            # rolling least squares candidates, windows in periods
+windows = [12, 24, 36, 60]
+min_obs = 12             # fewest periods a window may hold at start-up
+
+[plot]
+min_spell_periods = 3    # shortest flipped spell shaded on figure 1 and listed in the printed results
+dpi = 150
+out_dir = "figures"

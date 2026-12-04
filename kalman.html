@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- GENERATED from index.md by build/build.sh. Edit index.md, not this file. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jason Dolatshahi</title>
+  <meta name="description" content="">
+  <style>
+    :root { --ink: #111; --text: #222; --muted: #666; --rule: #ccc; --link: #1a4d8f; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #fff; color: var(--text);
+      font: 16px/1.5 Georgia, "Times New Roman", Times, serif;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    /* Column = text measure + side padding, so rules, text, tables and figures all share one width. */
+    .wrap { max-width: 732px; margin: 0 auto; padding: 0 16px 48px; }
+
+    header { padding: 32px 0 12px; border-bottom: 1px solid var(--ink); }
+    header h1 { margin: 0; font-size: 22px; font-weight: normal; color: var(--ink); }
+    header p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+    header nav { margin-top: 10px; font-size: 14px; }
+    header nav a { margin-right: 18px; }
+
+    h2 { margin: 36px 0 8px; font-size: 18px; font-weight: normal; color: var(--ink); }
+    hr { border: 0; border-top: 1px solid var(--ink); margin: 36px 0 0; }
+    p { margin: 0 0 12px; max-width: 700px; }
+    ul { margin: 0 0 12px; padding-left: 20px; max-width: 700px; }
+    li { margin-bottom: 4px; }
+
+    table { border-collapse: collapse; width: 100%; max-width: 700px; margin: 12px 0 8px; font-size: 14px; }
+    th, td { padding: 6px 8px 6px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+    th { font-weight: normal; color: var(--muted); border-bottom: 1px solid var(--ink); }
+    th, td { white-space: nowrap; }
+    .note { font-size: 13.5px; color: var(--muted); }
+    td .note { display: inline-block; margin-top: 2px; }
+    div.note p { margin: 0 0 12px; }
+    h2 + .note { margin-top: -4px; }
+    div.tablenote p { font-size: 14px; }
+
+    figure { margin: 16px 0 8px; }
+    /* Figures and tables share the text measure (700px here, 680px on article pages); click a figure for full size. */
+    figure { max-width: 700px; }
+    figure a { display: block; border: 1px solid #999; padding: 6px; background: #fff; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 8px; max-width: 700px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+
+    /* Long-form pages (front matter `article: true`): sans body, bolder headings, boxed code. */
+    .article { font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .article .wrap { max-width: 712px; }
+    .article p, .article ul { max-width: 680px; }
+    .article p { margin: 0 0 16px; }
+    .article li { margin-bottom: 8px; }
+    .article h2 { margin: 44px 0 14px; font-size: 24px; font-weight: 600; line-height: 1.25; }
+    .article h3 { margin: 30px 0 10px; font-size: 18px; font-weight: 600; color: var(--ink); }
+    .article hr { margin: 44px 0 0; border-top-color: var(--rule); }
+    .article hr + h2 { margin-top: 32px; }
+    .article code { font: 0.88em/1.5 "SF Mono", Menlo, Consolas, monospace; background: #f4f4f2; padding: 1px 4px; border-radius: 3px; }
+    .article pre { max-width: 680px; margin: 0 0 18px; padding: 12px 14px; background: #f4f4f2; border-radius: 4px; overflow-x: auto; }
+    .article pre code { background: none; padding: 0; font-size: 14px; }
+    .article table { font-size: 15px; }
+    .article table, .article figure { max-width: 680px; }
+
+    @media (max-width: 640px) { table { display: block; overflow-x: auto; } th, td { padding-right: 6px; font-size: 13px; } }
+  </style>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="614385b8-7fb1-4f63-83a6-7409b1000970" data-domains="jason137.github.io"></script>
+  <script> (function(ss,ex){ window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));}; (function(d,s){ fs=d.getElementsByTagName(s)[0]; function ce(src){ var cs=d.createElement(s); cs.src=src; cs.async=1; fs.parentNode.insertBefore(cs,fs); }; ce('https://sc.lfeeder.com/lftracker_v1_'+ss+(ex?'_'+ex:'')+'.js'); })(document,'script'); })('p1e024BVql94GB6d'); </script>
+</head>
+<body class="article">
+<div class="wrap">
+
+  <header>
+    <h1>Jason Dolatshahi</h1>
+    <p>Systematic Trading · Quantitative Research</p>
+    <nav>
+      <a href="index.html" data-umami-event="click home">Home</a>
+      <a href="https://github.com/jason137/jason137.github.io/tree/master/kalman" data-umami-event="click code">Code</a>
+    </nav>
+  </header>
+
+<h2 id="causal-filtering">Causal Filtering</h2>
+<p>In simple terms, a causal filter is a dynamic regression model that uses recursive updates to produce forecasts in real time.</p>
+<p>The "causal" part of its name refers to the fact that it predicts values at time <code>t</code> using information up to time <code>t-1</code> only. Its recursive and causal nature ensures that the filter's predictions remain current while maintaining a layer of structural protection against lookahead bias.</p>
+<p>It is called a "filter" because its purpose is to estimate a signal in the presence of noise. Examples of causal filters include the exponentially weighted moving average, recursive least squares, and the Kalman filter.</p>
+<hr />
+<h2 id="the-kalman-filter">The Kalman Filter</h2>
+<h3 id="introduction">Introduction</h3>
+<p>The Kalman filter was introduced in 1960, and was first applied at scale by NASA to power the navigation systems for its Apollo space program, which led to the moon landing in 1969.</p>
+<p>Its simplicity and flexibility have made it an indispensable piece of applied mathematics with applications across a wide range of fields including navigation, robotics, medical imaging, economics and finance.</p>
+<h3 id="description">Description</h3>
+<p>The Kalman filter is implemented as a "state space model," meaning it starts with an internal (theoretical) model of the dynamics of the system it aims to measure and forecast. When these dynamics are linear and the errors are Gaussian, the Kalman filter provides the minimum-variance estimate of the system's true state.</p>
+<p>The state space formulation permits a wide range of modeling possibilities, including noisy system behavior, noisy observations, and non-stationary behavior.</p>
+<p>The Kalman filter's forecasting machinery can be used to produce internal monitoring and diagnostics that can alert the user to departures from expected behavior. It can also be used to implement adaptive behavior, allowing the filter to change its decision rules in real time as a response to changes in its inputs (for example, trusting outliers less in a stable regime than it would in a volatile regime).</p>
+<hr />
+<h2 id="example-inflation-nowcast">Example: Inflation Nowcast</h2>
+<p><strong>Is inflation really rising, or was this month a blip?</strong></p>
+<p>Underlying inflation is hidden. Each monthly CPI print is a noisy reading of it: gasoline, used cars and airfares push it around. A Kalman filter keeps a running guess of the hidden number and, each month, moves that guess part of the way toward the new print. How far it moves depends on how unsure the guess is compared with how noisy the print is.</p>
+<p>This note builds that filter twice on public data: once with nothing but the prints, and once with gasoline prices as a regressor.</p>
+<h3 id="the-filter">The Filter</h3>
+<p>The baseline model has one hidden state, the trend, which drifts slowly. The print is the trend plus noise.</p>
+<pre><code>print_t = trend_t + noise          noise variance r
+trend_t = trend_{t-1} + drift      drift variance q</code></pre>
+<p>Each month the filter does four things.</p>
+<pre><code>P_pred = P + q                     less sure after a month passes
+K      = P_pred / (P_pred + r)     how far to move
+trend  = trend + K * (print - trend)
+P      = (1 - K) * P_pred          more sure after seeing the print</code></pre>
+<ul>
+<li>Only the ratio <code>q / r</code> matters. It is a view on how fast the trend moves compared with how noisy the prints are.</li>
+<li>Once <code>K</code> settles, this is an exponentially weighted moving average with weight <code>K</code>.</li>
+<li>The difference from a moving average is that <code>K</code> comes from the filter's own uncertainty. After a missing print it rises by itself, and with several hidden states each one gets its own speed.</li>
+</ul>
+<h3 id="baseline-one-hidden-level">Baseline: One Hidden Level</h3>
+<figure>
+<a href="kalman/figures/fig1_baseline.png" data-umami-event="open fig1_baseline" rel="noopener" target="_blank"><img src="kalman/figures/fig1_baseline.png" alt="Baseline filter at a twitchy and a sluggish setting" loading="lazy" /></a>
+</figure>
+<ul>
+<li>Twitchy: the filter moves half of the way to every print, so it chases noise.</li>
+<li>Sluggish: it moves 4% of the way, so it is smooth but slow to accept the 2021 rise.</li>
+<li>Neither is wrong. The setting is a judgment about the world, and the filter makes that judgment explicit.</li>
+</ul>
+<h3 id="adding-gasoline">Adding Gasoline</h3>
+<p>Much of the noise in the prints is gasoline. The second model lets the filter learn how much.</p>
+<pre><code>print_t = trend_t + beta_t * gas_t + noise</code></pre>
+<ul>
+<li><code>gas_t</code> is the monthly change in the average pump price.</li>
+<li>There are now two hidden states, the trend and the gas beta, each with its own drift variance. The beta is allowed to move far more slowly than the trend.</li>
+<li>Timing is honest: pump prices for a month are known when it ends, and the CPI for that month is released two weeks later. So this is a real forecast, made with states learned from earlier months only.</li>
+</ul>
+<figure>
+<a href="kalman/figures/fig2_gas.png" data-umami-event="open fig2_gas" rel="noopener" target="_blank"><img src="kalman/figures/fig2_gas.png" alt="Trend with gasoline explained, and the gas beta" loading="lazy" /></a>
+</figure>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Check, Jan 1994 – Oct 2026</th>
+<th style="text-align: right;">Trend only</th>
+<th style="text-align: right;">Trend + gas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Forecast error, % per month</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.17</td>
+</tr>
+<tr>
+<td style="text-align: left;">Correlation of trend with core CPI</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">0.92</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mean gap to core CPI, % per year</td>
+<td style="text-align: right;">0.61</td>
+<td style="text-align: right;">0.29</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Gasoline alone halves the forecast error.</li>
+<li>The filtered trend lands close to core CPI, which the filter never sees. It gets there by learning one number instead of removing food and energy by hand.</li>
+<li>The gas beta settles near 0.045: a 10% move at the pump adds about 0.45% to that month's CPI. That is in line with gasoline's weight in the basket, roughly 3 to 5%.</li>
+<li>In the 1990s the beta is lower, between 0.01 and 0.02. Plain least squares on those years agrees, so it is a feature of the data.</li>
+</ul>
+<hr />
+<h2 id="caveats">Caveats</h2>
+<ul>
+<li>The variances are set by hand, not fitted. This is a toy for showing the mechanism.</li>
+<li>The data is not seasonally adjusted, so some seasonal pattern is treated as noise.</li>
+<li>Core CPI is drawn as a 12-month change, which lags the monthly trend by construction.</li>
+<li>October 2025 has no CPI print. The filter predicts through the gap without updating.</li>
+</ul>
+<hr />
+<h2 id="code-and-data">Code and Data</h2>
+<ul>
+<li>Code: <a href="https://github.com/jason137/jason137.github.io/tree/master/kalman">github.com/jason137/jason137.github.io/tree/master/kalman</a>. About 300 lines of Python; <code>poetry install</code>, then <code>poetry run python run.py</code>.</li>
+<li>Data: FRED series <code>CPIAUCNS</code>, <code>GASREGW</code> and <code>CPILFENS</code>, from the public download. No API key is needed.</li>
+</ul>
+
+</div>
+</body>
+</html>

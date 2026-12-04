@@ -1,0 +1,13 @@
+[project]
+name = "kalman-toy"
+version = "0.1.0"
+description = "Toy Kalman filter: how the 10y-2y Treasury yield gap responds to the 10-year yield, against rolling and recursive least squares."
+requires-python = ">=3.12"
+dependencies = ["numpy (>=2.5.5,<3.0.0)", "numba (>=0.68.1,<0.69.0)", "polars (>=2.2.0,<3.0.0)", "matplotlib (>=3.11.2,<4.0.0)", "scipy (>=1.18.1,<2.0.0)", "statsmodels (>=0.15.0,<0.16.0)"]
+
+[tool.poetry]
+package-mode = false
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

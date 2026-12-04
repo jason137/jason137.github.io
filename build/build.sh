@@ -20,3 +20,11 @@ printf '%s\n' "$expanded" | pandoc \
   --lua-filter build/figure_link.lua \
   -o index.html
 echo "wrote index.html"
+# 4. Kalman filter write-up: same template, no table step. Figures come from kalman/run.py.
+pandoc kalman.md \
+  -f markdown-tex_math_dollars-smart \
+  -t html5 --standalone --columns=1000 \
+  --template build/template.html \
+  --lua-filter build/figure_link.lua \
+  -o kalman.html
+echo "wrote kalman.html"

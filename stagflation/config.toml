@@ -1,0 +1,58 @@
+# Single source of truth for every parameter in the stagflation folder.
+
+[data]
+url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
+null_marker = "."
+timeout_s = 30
+
+[stagflation]
+ai_start = "2022-11-01"          # month the AI window opens (ChatGPT launch); lines are indexed to this month end
+seventies_start = "1973-01-01"   # month the 1970s comparison is indexed to (the pre-bear-market high)
+seventies_months = 120           # how far the 1970s line runs past its start
+index_base = 100.0
+percent = 100.0
+price_start = "2015-10-01"       # first month of prices; the hedge ratio is learned from here on
+price_interval = "1mo"
+index_fund = "SPY"               # S&P 500 weighted by company size; also the source of today's index weights
+equal_weight = "RSP"             # S&P 500 with every stock weighted equally
+ai_basket = ["AAPL", "NVDA", "MSFT", "AMZN", "GOOGL", "GOOG", "META", "TSLA"]   # the "Magnificent 7" (Alphabet has two share classes)
+cpi = "CPIAUCSL"                 # consumer prices, seasonally adjusted (FRED)
+cash = "TB3MS"                   # 3-month Treasury bill rate, percent a year (FRED); what the hedge assumes the basket would have earned
+
+[stagflation.non_ai_sectors]     # sector fund = name of that sector in Yahoo's index breakdown
+XLF = "financial_services"
+XLV = "healthcare"
+XLP = "consumer_defensive"
+XLE = "energy"
+XLB = "basic_materials"
+XLRE = "realestate"
+
+[stagflation.hedge]              # recursive least squares of the rest of the market on the AI basket (returns above cash)
+span = 60                        # months; the setting used for the figure and the headline numbers
+sensitivity_spans = [24, 120]    # also reported, to show how much the setting matters
+theta0 = 0.0                     # starting constant and hedge ratio
+p0 = 1e4                         # starting uncertainty, in units of noise variance (large = start knowing nothing)
+
+[stagflation.shiller]            # Robert Shiller's monthly US stock data, used for the 1970s line only
+url = "http://www.econ.yale.edu/~shiller/data/ie_data.xls"
+sheet = "Data"
+date_fraction_col = 5            # year plus (month - 0.5) / 12
+real_total_return_col = 9        # S&P Composite, dividends reinvested, deflated by consumer prices
+month_midpoint = 0.5
+
+[plot]
+dpi = 150
+out_dir = "figures"
+
+[stagflation.growth]             # second figure: GDP growth with and without AI-related investment
+real_gdp_growth = "A191RL1Q225SBEA"   # real GDP, percent change from prior quarter at an annual rate (FRED)
+start = "2023-01-01"             # first full quarter of the AI window
+inflation_months = 12            # inflation = percent change in consumer prices over this many months
+
+[stagflation.growth.fed]         # Federal Reserve Board note of 17 Jul 2026 (Soto, Thieu, Allen): figure data
+url = "https://www.federalreserve.gov/econres/notes/feds-notes/feds-ai-buildout-figure-data.xlsx"
+sheet = "Figure_7"               # contributions to annualized quarterly GDP growth, percentage points
+period_pattern = '^\d{4}:Q[1-4]$'
+investment_cols = [1, 2, 3, 4]   # software, data centers, power facilities, computers and peripherals
+net_export_col = 5               # net exports of computers, peripherals and parts (offsets imported equipment)
+user_agent = "Mozilla/5.0"       # the Board's site refuses requests with no browser identifier
