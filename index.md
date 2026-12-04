@@ -24,7 +24,7 @@ nav:
 | Styles | Relative value, carry, trend |
 
 ::: {.tablenote}
-*Subset of signals trading live/systematic. Full memo available on request: [jason.dolatshahi@gmail.com](mailto:jason.dolatshahi@gmail.com).*
+*Subset of signals trading live/systematic. Full memo available on request: [jason.dolatshahi@gmail.com](mailto:jason.dolatshahi@gmail.com){data-umami-event="click email"}.*
 :::
 
 * * *
@@ -67,3 +67,10 @@ nav:
 
 ![](sheets/trend_core.png){alt="Trend core tear sheet"}
 
+<!-- masked:begin -->
+* * *
+
+## Notes
+
+- [A Kalman filter in one question: is inflation rising, or was that a blip?](kalman.html)
+<!-- masked:end -->
