@@ -8,4 +8,4 @@ Sheet wording and which figures show on each PNG live in `build/sheets.md`; the 
 The Signal One-Pagers table and `sheets/*.png` are generated from the live repo (`results/sleeve_metrics.toml`, `plots/public/`: masked sheets, no IP) at build time.
 Hand-written table fields (names, row order) live in `build/sleeves.toml`.
 
-Visitor analytics: Umami Cloud (US region), one script tag in `build/template.html` `<head>`; dashboard at cloud.umami.is.
+Visitor analytics: Umami Cloud (US region, location) and Leadfeeder Lite (visiting firms), script tags in `build/template.html` `<head>`; dashboard at cloud.umami.is.
