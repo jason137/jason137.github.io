@@ -16,7 +16,7 @@ nav:
 |---|---|
 | Window | May 2018 – Nov 2026, walk-forward, net of costs and 3M T-Bills |
 | Sharpe · Calmar · Sortino | 2.21 · 2.71 · 3.40 |
-| Sharpe 95% CI | [1.71, 2.78] |
+| Deflated Sharpe · Sharpe 95% CI | > 0.99 · [1.71, 2.78] |
 | Alpha to BTOP50 | 20.7% annualized (t 9.2) |
 | Beta to BTOP50 | 0.51 (R² 0.19) |
 | Max Drawdown (10% vol) | 8.1% of equity |

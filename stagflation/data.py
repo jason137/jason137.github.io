@@ -9,6 +9,8 @@ import yfinance as yf
 
 MONTHS_PER_YEAR = 12  # calendar constant
 MONTHS_PER_QUARTER = 3  # calendar constant
+WEEKS_PER_YEAR = 52  # calendar constant
+DAILY = "1d"  # Yahoo's name for daily bars
 
 
 def fetch_series(series, cfg):
@@ -29,28 +31,32 @@ def fetch_series(series, cfg):
     return df.with_columns(pl.col("value").cast(pl.Float64)).drop_nulls().sort("date")
 
 
-def fetch_prices(tickers, start, interval):
+def fetch_prices(tickers, start, interval, keep_missing=False):
     """Download closes from Yahoo, with and without dividends reinvested.
 
-    The current, unfinished period is dropped.
+    The current, unfinished period (this month, or today for daily bars) is dropped.
 
     Args:
         tickers: List of Yahoo tickers.
         start: First date wanted (ISO string).
         interval: Yahoo bar length, e.g. "1mo".
+        keep_missing: Keep rows where some tickers have no price (as nulls),
+            for baskets whose members were listed at different times.
 
     Returns:
         Tuple (close, total): DataFrames with `date` (period start) and one
         column per ticker. `close` is the traded price, `total` the
-        dividend-adjusted price. Rows where any ticker is missing are dropped.
+        dividend-adjusted price. Rows where any ticker is missing are dropped
+        unless `keep_missing`.
     """
     raw = yf.download(tickers, start=start, interval=interval, auto_adjust=False, progress=False)
     dates = [d.date() for d in raw.index.to_pydatetime()]
-    this_period = date.today().replace(day=1)
+    this_period = date.today() if interval == DAILY else date.today().replace(day=1)
 
     def frame(field):
         cols = {"date": dates} | {t: raw[field][t].to_numpy() for t in tickers}
-        return pl.DataFrame(cols).drop_nulls().filter(pl.col("date") < this_period).sort("date")
+        df = pl.DataFrame(cols).fill_nan(None).filter(pl.col("date") < this_period).sort("date")
+        return df if keep_missing else df.drop_nulls()
 
     return frame("Close"), frame("Adj Close")
 

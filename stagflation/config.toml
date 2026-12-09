@@ -40,9 +40,174 @@ date_fraction_col = 5            # year plus (month - 0.5) / 12
 real_total_return_col = 9        # S&P Composite, dividends reinvested, deflated by consumer prices
 month_midpoint = 0.5
 
+[stagflation.score]              # equity score: (long-run average - trailing real return) / standard deviation, earlier months only
+return_months = 12               # trailing window of the real return being scored
+start = "1960-01-01"             # first month shown in the figure (the average and standard deviation use data from 1871)
+benchmark_start = "1970-01-01"   # the 1970s peak is the highest score between these two months
+benchmark_end = "1982-12-01"
+
+[stagflation.score.weekly]       # the same score read weekly from daily prices
+price_interval = "1d"
+end = "2026-12-03"               # last week end; weeks run back from this day
+weeks_printed = 10               # recent weeks listed in the printed report
+
+[stagflation.decomp]             # weekly factor decomposition of stock returns above cash (ends at [stagflation.score.weekly].end)
+chips = "SMH"                    # chip makers fund: the equipment side of AI
+plant = ["VST", "CEG", "NRG", "ETN", "VRT", "PWR", "HUBB", "EQIX", "DLR"]   # power producers, electrical and cooling equipment, data-centre landlords; all listed before the AI window; equal weight
+plant_check_drop = ["VST", "VRT", "CEG"]   # the three best-known winners, removed as a check on hindsight
+energy = "USO"                   # crude oil fund
+ag = "DBA"                       # agriculture fund
+credit = ["HYG", "IEF"]          # high-yield bond fund minus Treasury fund
+nominal_yield = "DGS5"           # 5-year Treasury yield (FRED)
+breakeven = "T5YIE"              # 5-year breakeven inflation (FRED); real yield = nominal - breakeven
+span = 260                       # weeks; the hedge's 60 months, fixed before this was run
+sensitivity_spans = [104, 520]   # also reported
+theta0 = 0.0                     # starting constant and sensitivities
+p0 = 1e4                         # starting uncertainty, in units of noise variance
+
+[stagflation.decomp.periods]     # label = [after this day, up to this day]; the first is the figure's window, the last its bar chart
+"Since Nov 2022" = ["2022-11-30", "2026-12-03"]
+"2023 and 2024" = ["2022-12-31", "2024-12-31"]
+"2025" = ["2024-12-31", "2025-12-31"]
+"2026 to date" = ["2025-12-31", "2026-12-03"]
+"Demand scare, Oct 6 to Nov 20" = ["2026-10-06", "2026-11-20"]
+
+[stagflation.decomp.baseline]    # placebo: earlier periods the same factors are summed over; same [after, up to] form
+"2018 and 2019" = ["2017-12-31", "2019-12-31"]
+"2020 to Oct 2022" = ["2019-12-31", "2022-11-30"]
+
+[stagflation.vol_response]       # VIX sensitivity to stock returns, and its amplification in each fall (ends at [stagflation.score.weekly].end)
+vix = "^VIX"                     # Cboe 30-day implied volatility index (Yahoo)
+start = "1993-02-01"             # first day of prices (the index fund's first full month)
+price_interval = "1d"
+span = 250                       # trading days; the setting used for the figure and the headline numbers
+sensitivity_spans = [60, 500]    # also reported, to show how much the setting matters
+theta0 = 0.0                     # starting constant and sensitivity
+p0 = 1e4                         # starting uncertainty, in units of noise variance
+min_fall = 0.07                  # smallest fall in stocks, high to low, counted as an episode
+labelled_falls = 4               # largest falls named in the figure
+falls_printed = 12               # most recent episodes listed in the printed report
+
+[stagflation.selloffs]            # three sell-offs read with one tool (run_selloffs.py); ends at [stagflation.score.weekly].end
+start = "2007-06-01"             # first day of prices (the youngest fund here started in spring 2007)
+price_interval = "1d"
+span = 250                       # trading days; the headline setting
+spans = [60, 125, 250, 500]      # every setting reported
+min_obs = 20                     # fewest days a rolling window may hold while it fills
+theta0 = 0.0                     # RLS starting constant and sensitivity
+p0 = 1e4                         # RLS starting uncertainty, in units of noise variance
+check_tolerance = 1e-3           # largest allowed gap, relative to the estimate's size, in the estimator checks
+
+[stagflation.selloffs.episodes]  # name = [day of the prior high, day of the low]
+"2022" = ["2022-01-03", "2022-10-12"]
+"2025" = ["2025-02-19", "2025-04-08"]
+"2026" = ["2026-10-06", "2026-11-20"]
+
+[stagflation.selloffs.legs]      # name = [sell-off it belongs to, after this day, up to this day]; dated after the fact from the volatility curve
+"2025, Apr 4 to Apr 11" = ["2025", "2025-04-04", "2025-04-11"]
+"2026, Oct 6 to Nov 5" = ["2026", "2026-10-06", "2026-11-05"]
+"2026, Nov 5 to Nov 20" = ["2026", "2026-11-05", "2026-11-20"]
+
+[stagflation.selloffs.early]     # how early could you tell?
+trigger_fall = 5.0               # percent below the high at which the first reading is taken
+read_days = [0, 5, 10]           # trading days after the trigger at which a reading is taken
+meaningful = 1.0                 # a final surprise counts if it is at least this many usual errors in size
+min_rest_days = 5                # the rest-of-the-fall check needs at least this many days between the reading and the low
+
+[stagflation.selloffs.figure]    # display only
+path_assets = ["Treasuries", "Gold", "Dollar"]   # lines drawn beside stocks in each sell-off panel
+path_after_days = 10             # trading days shown after each low
+dial_assets = ["Treasuries", "Gold"]   # sensitivities drawn over time
+dial_start = "2019-01-01"        # first day shown in the dial chart
+estimator_assets = ["Treasuries", "Gold"]   # estimator chart: the story's asset, and the asset with the largest ghost jumps
+estimator_start = "2020-01-01"   # first day shown in the estimator chart
+
+[stagflation.selloffs.compare]   # RLS against rolling OLS; fixed before the first run
+largest_moves = 10               # stock-market days whose exit from the rolling window is examined (ghost jumps)
+speed_horizon = 250              # trading days after each high searched for a change of sign
+
+[stagflation.selloffs.assets]    # kind: "change_bp" = change in level (percent) x 100; "return" = percent return (minus `short`'s if given); "log_change"
+"5-year real yield" = { source = "fred", long = "DGS5", short = "T5YIE", kind = "change_bp" }
+"5-year breakeven" = { source = "fred", long = "T5YIE", kind = "change_bp" }
+"2-year yield" = { source = "fred", long = "DGS2", kind = "change_bp" }
+"Treasuries" = { source = "yahoo", long = "IEF", kind = "return" }
+"Dollar" = { source = "yahoo", long = "UUP", kind = "return" }
+"Gold" = { source = "yahoo", long = "GLD", kind = "return" }
+"Oil" = { source = "yahoo", long = "USO", kind = "return" }
+"High-yield over Treasuries" = { source = "yahoo", long = "HYG", short = "IEF", kind = "return" }
+"VIX" = { source = "yahoo", long = "^VIX", kind = "log_change" }
+
+[btop]                           # what the trend-following industry held in 2026 (btop.py; runs on the live repo's Python and data)
+live_root = "~/Desktop/live"     # private repo with the futures store, the BTOP50 loader, the VX curve and the RLS update step
+start = "2012-01-01"             # first day of the regression
+end = "2026-11-30"               # last day used: the write-up ends at November's close
+fit_since = "2019-01-01"         # fit is scored from here on (VX futures, the gate's input, start in Nov 2018)
+year = 2026                      # the year the figures show
+leg = 1                          # contract rank: 1 = front month (2 = second month gives the same result)
+lookback = 250                   # trading days; position = sign of the trailing return over this many days, known the day before
+vol_halflife = 60                # days; half-life of the volatility estimate each market is sized by
+vol_target = 0.10                # annual volatility each market's strategy is sized to
+trading_days = 252               # per year
+half_life = 60                   # days; memory of the real-time (predicted) reading, and the reach on each side of the look-back (smoothed) one
+smooth_ridge = 1e-10             # added to the diagonal when solving for the smoothed loadings (keeps empty early factors at zero)
+compare_half_life = 252          # a slower fixed memory, reported beside the main one
+gate_half_lives = [252, 10]      # tested alternative: memory when VIX spot is below / above the front VIX future
+risk_window = 60                 # days of trailing contributions used to measure the risk each sector carried
+peak = "2026-10-12"              # the index's high for the year (checked against the data)
+low = "2026-11-09"               # its low after the peak (checked against the data)
+loadings_from = "2025-07-01"     # first day shown in the loadings and memory figures
+
+[btop.sectors]                   # futures roots per sector; each sector factor is the equal-risk average of its markets' strategies
+"Equities" = ["ES", "NQ", "RTY", "YM", "NKD"]
+"Rates" = ["ZT", "ZF", "ZN", "ZB", "FGBL", "FGBM", "LG", "SR3"]
+"Currencies" = ["6E", "6J", "6B", "6A", "6C", "6S", "6N", "6M"]
+"Energy" = ["CL", "BZ", "NG", "RB", "HO", "GO"]
+"Metals" = ["GC", "SI", "HG"]
+"CME ag" = ["ZC", "ZS", "ZW", "ZL", "ZM", "LE", "HE"]
+"ICE softs" = ["SB", "KC", "CC", "CT"]
+
+[btop.windows]                   # label = [after this day, up to this day]
+"Jan 1 to Oct 12 (peak)" = ["2025-12-31", "2026-10-12"]
+"Oct 12 to Nov 9 (low)" = ["2026-10-12", "2026-11-09"]
+"Oct 13 to 30" = ["2026-10-12", "2026-10-30"]       # first leg of the drawdown
+"Nov 6 to 9" = ["2026-11-05", "2026-11-09"]         # last leg, to the low
+"October" = ["2026-09-30", "2026-10-31"]
+"Nov 2 to 5" = ["2026-10-31", "2026-11-05"]
+"Nov 6 to 30" = ["2026-11-05", "2026-11-30"]
+"2026 to Nov 30" = ["2025-12-31", "2026-11-30"]
+"Jan 1 to Jun 3" = ["2025-12-31", "2026-06-03"]     # the run-up in the unexplained part
+"July" = ["2026-06-30", "2026-07-31"]               # where most of it was given back
+
+[btop.legs]                      # legs of the drawdown shaded in its figure: label = a name in [btop.windows]
+"Bonds" = "Oct 13 to 30"
+"Energy" = "Nov 2 to 5"
+
+[btop.fixed_windows]             # plain constant-loading regressions, printed as a check; label = [after this day, up to this day]
+"2025" = ["2024-12-31", "2025-12-31"]
+"Jan 1 to Jun 3, 2026" = ["2025-12-31", "2026-06-03"]
+"Jun 4 to Nov 30, 2026" = ["2026-06-03", "2026-11-30"]
+
+[btop.fast]                      # faster trend factors, added in a second stage after the seven slow ones (not in the figures)
+lookbacks = [60, 120]            # trading days; each market's position is the average of the trend rule over these
+
+[btop.fast.groups]               # factor name = sectors whose markets it averages (one group per sector was also tried: see the plan)
+"Faster trend" = ["Equities", "Rates", "Currencies", "Energy", "Metals", "CME ag", "ICE softs"]
+
+[btop.carry]                     # carry factors, a comparison beside the seven-factor model (not in the figures)
+far_leg = 2                      # contract rank the traded one is compared with; long when the traded contract settles above it
+
+[btop.carry.groups]              # factor name = sectors whose markets it averages
+"Commodity carry" = ["Energy", "Metals", "CME ag", "ICE softs"]
+"Financial carry" = ["Equities", "Rates", "Currencies"]
+
 [plot]
 dpi = 150
 out_dir = "figures"
+post_size = [7.0, 4.2]           # inches; the two figures in the post, sized to stay legible on a phone
+
+[plot.colours]                   # the two sectors drawn in colour; everything else is black or grey
+rates = "#257de0"
+energy = "#f47230"
 
 [stagflation.growth]             # second figure: GDP growth with and without AI-related investment
 real_gdp_growth = "A191RL1Q225SBEA"   # real GDP, percent change from prior quarter at an annual rate (FRED)
